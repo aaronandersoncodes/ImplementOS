@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "00:10",
+    "speaker": "Maya",
+    "text": "Today I email every purchase to one manager for approval."
+  },
+  {
+    "timestamp": "01:02",
+    "speaker": "Maya",
+    "text": "Every purchase must have one manager approval. Anything over $50,000 needs a second approver."
+  },
+  {
+    "timestamp": "01:25",
+    "speaker": "Sam",
+    "text": "We must send approved purchases to Ledger nightly by CSV."
+  },
+  {
+    "timestamp": "02:00",
+    "speaker": "Sam",
+    "text": "We must migrate open purchases with their IDs and exact dollar amounts."
+  },
+  {
+    "timestamp": "02:20",
+    "speaker": "Maya",
+    "text": "Who approves purchases when a manager is away?"
+  }
+]

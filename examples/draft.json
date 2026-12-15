@@ -1,0 +1,233 @@
+{
+  "meeting": {
+    "id": "M-001",
+    "held_on": "2026-12-01",
+    "title": "Purchase discovery",
+    "workflow": "Purchase approvals",
+    "attendees": [
+      "Maya",
+      "Sam"
+    ],
+    "summary": "Maya described the email process. Sam specified the export and open purchase migration."
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Approval threshold",
+      "statement": "Every purchase must have one manager approval. Anything over $50,000 needs a second approver.",
+      "type": "rule",
+      "priority": "must",
+      "owner": "Maya",
+      "quote": {
+        "timestamp": "01:02",
+        "speaker": "Maya",
+        "text": "Every purchase must have one manager approval. Anything over $50,000 needs a second approver."
+      },
+      "meeting": "M-001",
+      "workflow": "purchase-approvals",
+      "stage": "discovered"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Ledger export",
+      "statement": "We must send approved purchases to Ledger nightly by CSV.",
+      "type": "integration",
+      "priority": "must",
+      "owner": "Sam",
+      "quote": {
+        "timestamp": "01:25",
+        "speaker": "Sam",
+        "text": "We must send approved purchases to Ledger nightly by CSV."
+      },
+      "meeting": "M-001",
+      "workflow": "purchase-approvals",
+      "stage": "discovered"
+    },
+    {
+      "id": "REQ-003",
+      "title": "Open purchase import",
+      "statement": "We must migrate open purchases with their IDs and exact dollar amounts.",
+      "type": "migration",
+      "priority": "must",
+      "owner": "Sam",
+      "quote": {
+        "timestamp": "02:00",
+        "speaker": "Sam",
+        "text": "We must migrate open purchases with their IDs and exact dollar amounts."
+      },
+      "meeting": "M-001",
+      "workflow": "purchase-approvals",
+      "stage": "discovered"
+    }
+  ],
+  "decisions": [
+    {
+      "text": "Add a second approver above $50,000.",
+      "made_by": "Maya",
+      "timestamp": "01:02",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Who approves purchases when a manager is away?",
+      "owner": "Maya",
+      "why_it_matters": "Routing during absence",
+      "related": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "as_is_mermaid": "flowchart LR\n  A[Email purchase] --> B[Manager]",
+  "to_be_mermaid": "flowchart LR\n  A[Submit] --> B[Manager] --> C{Over 50000? REQ-001}\n  C -->|Yes| D[New second review] --> E[Approved]\n  C -->|No| E\n  E --> F[Nightly export REQ-002]\n  G[Open purchases REQ-003] --> A",
+  "changes": [
+    {
+      "from": "Email to manager",
+      "to": "Approval threshold",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "from": "Not established",
+      "to": "Ledger export",
+      "requirement_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "from": "Not established",
+      "to": "Open purchase import",
+      "requirement_ids": [
+        "REQ-003"
+      ]
+    }
+  ],
+  "test_scenarios": [
+    {
+      "id": "TS-001",
+      "title": "Approval threshold",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "config_ids": [
+        "CFG-001"
+      ],
+      "assigned_to": "Maya",
+      "steps": [
+        "Submit $50,000.00",
+        "Submit $50,000.01",
+        "Compare routing"
+      ],
+      "expected": "One approval at $50,000.00; two at $50,000.01.",
+      "status": "not started",
+      "note": ""
+    },
+    {
+      "id": "TS-002",
+      "title": "Ledger export",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "config_ids": [
+        "CFG-002"
+      ],
+      "assigned_to": "Sam",
+      "steps": [
+        "Approve one purchase and leave another pending",
+        "Inspect nightly CSV"
+      ],
+      "expected": "Only the approved purchase appears once.",
+      "status": "not started",
+      "note": ""
+    },
+    {
+      "id": "TS-003",
+      "title": "Open purchase import",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "config_ids": [
+        "CFG-003"
+      ],
+      "assigned_to": "Sam",
+      "steps": [
+        "Stage one open and one closed purchase",
+        "Compare IDs and cents"
+      ],
+      "expected": "Only the open ID appears with its exact amount.",
+      "status": "not started",
+      "note": ""
+    }
+  ],
+  "config_changes": [
+    {
+      "id": "CFG-001",
+      "object": "workflow",
+      "action": "create",
+      "target": "Approval threshold",
+      "detail": "Route to one manager, then another approver only when amount_usd > 50000.00.",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "needs_approval_from": "Maya",
+      "status": "proposed"
+    },
+    {
+      "id": "CFG-002",
+      "object": "integration",
+      "action": "create",
+      "target": "Ledger export",
+      "detail": "Schedule approved purchases CSV to Ledger nightly.",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "needs_approval_from": "Sam",
+      "status": "proposed"
+    },
+    {
+      "id": "CFG-003",
+      "object": "data_field",
+      "action": "create",
+      "target": "Open purchase import",
+      "detail": "Map purchase_id and amount_usd without rounding; filter to open purchases.",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "needs_approval_from": "Sam",
+      "status": "proposed"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "B-01",
+      "item": "Provide sample Ledger layout",
+      "owner": "Sam",
+      "side": "customer",
+      "due": "2026-12-04",
+      "blocks": [
+        "CFG-002"
+      ],
+      "status": "open",
+      "requirement_ids": [
+        "REQ-002"
+      ]
+    }
+  ],
+  "integrations": [
+    {
+      "system": "Ledger",
+      "direction": "outbound",
+      "data": "approved purchases",
+      "frequency": "nightly",
+      "owner": "Sam",
+      "method": "CSV",
+      "build_or_buy": "undecided",
+      "requirement_ids": [
+        "REQ-002"
+      ]
+    }
+  ]
+}

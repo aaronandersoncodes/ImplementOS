@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+local/
+*.sqlite*
+.claude/settings.local.json
+.DS_Store
+dist/

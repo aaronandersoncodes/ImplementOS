@@ -1,0 +1,32 @@
+{
+  "id": "REQ-001-P001",
+  "requirement": "REQ-001",
+  "meeting": "M-001",
+  "request": {
+    "parent": "REQ-001",
+    "source_id": "follow-up-01",
+    "statement": "Keep manager approval. Require a second approver only above $75,000.",
+    "turn": {
+      "speaker": "Maya",
+      "timestamp": "03:10",
+      "text": "Keep manager approval. Require a second approver only above $75,000."
+    },
+    "quote": {
+      "speaker": "Maya",
+      "timestamp": "03:10",
+      "text": "Require a second approver only above $75,000."
+    }
+  },
+  "baseline": {
+    "timestamp": "01:02",
+    "speaker": "Maya",
+    "text": "Every purchase must have one manager approval. Anything over $50,000 needs a second approver."
+  },
+  "status": "pending human review",
+  "revalidate": [
+    "TS-001"
+  ],
+  "review_configs": [
+    "CFG-001"
+  ]
+}

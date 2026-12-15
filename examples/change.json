@@ -1,0 +1,15 @@
+{
+  "parent": "REQ-001",
+  "source_id": "follow-up-01",
+  "statement": "Keep manager approval. Require a second approver only above $75,000.",
+  "turn": {
+    "speaker": "Maya",
+    "timestamp": "03:10",
+    "text": "Keep manager approval. Require a second approver only above $75,000."
+  },
+  "quote": {
+    "speaker": "Maya",
+    "timestamp": "03:10",
+    "text": "Require a second approver only above $75,000."
+  }
+}
