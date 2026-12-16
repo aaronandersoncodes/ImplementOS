@@ -1,5 +1,26 @@
-# ImplementOS v0.1 | Implementation evidence toolkit
-A local Python prototype for tracing a customer's words through proposed configuration, manual acceptance tests and change review. Synthetic purchase approvals are the first example, not a platform constraint.
+# ImplementOS v0.2 | Workforce discovery
+
+Interview five stakeholders, capture source-linked notes, and review what a change could mean for the project timeline. This release adds a [web application](web/README.md) alongside the original Python implementation evidence toolkit.
+
+## Run the web demo
+
+Use Node 20.19+ or 22, npm, curl and a POSIX shell. From the repository root:
+
+```sh
+cd web
+npm ci
+sh script/models.sh
+npm run build
+npm start
+```
+
+Open [localhost:5000](http://localhost:5000) and select **Open discovery**. Start with the hiring manager, describe a process change, then check **Open items** for the review request. The first setup downloads model weights separately.
+
+**Use synthetic data only.** This demo has one shared workspace with no authenticated participant roles. Run it on a trusted machine, not as a public service. See the [walkthrough and limits](web/README.md) and [release notes](docs/v0.2.md).
+
+## Python toolkit
+
+The original CLI traces quoted requirements through proposed configuration, manual acceptance tests and change review. Run the following commands from the repository root, not the web folder.
 
 ## Five-minute review
 Read the [sample packet](docs/sample-packet.md) and the [change proposal](docs/sample-proposal.json) directly on GitHub. Open a GitHub issue using the review template to say what to keep, change or block. No installation is needed to review these examples.
@@ -56,6 +77,5 @@ Evidence checks validate literal text, attribution and links, not meaning. A fal
 - implementos.py: CLI, SQLite snapshots, review events, Markdown reports and CSV checks.
 - examples/onboarding: independent earlier rule checker with unrelated thresholds.
 - docs/PLAN.md: end-to-end roadmap, acceptance criteria and next Claude Code task.
-- .github/workflows/test.yml: proposed CI matrix. Hosted runs not yet verified.
-
-To prepare a public repository, select only this directory, excluding local files, caches and credentials. Review the diff and choose licensing and visibility before publishing. The private source playbook is deliberately separate.
+- web/: React, Express and SQLite discovery demo with on-server language and speech models.
+- .github/workflows/test.yml: Python test matrix and offline example.
